@@ -47,6 +47,35 @@ in [CHANGELOG.md](CHANGELOG.md). The Token Relay app has its own version (`verdi
 and `VERSION` in its script) and its own `verdi_token_relay/CHANGELOG.md`; it changes only when the app
 itself changes. Documentation-only changes need no new version.
 
+## Dependency updates
+
+Dependabot proposes updates weekly, after a 7-day cooldown (security updates skip it), for the GitHub Actions
+(one grouped PR, pinned to commit SHAs), Playwright (`verdi_token_relay/requirements.txt`), ruff
+(`requirements_test.txt`) and the app's Python base image (`verdi_token_relay/Dockerfile`).
+
+An action update can be merged as it is. A Playwright or base image update changes the app, so it goes out as
+a new app version rather than Dependabot's PR on its own (the image is only published for a new version):
+
+- raise the app's version in `verdi_token_relay/config.yaml` and `VERSION` in its script, and add an entry
+  to `verdi_token_relay/CHANGELOG.md`;
+- update `playwright==` in the README (twice) and in `docs/standalone-relay.md`, and the image tag in
+  `docs/standalone-relay.md`;
+- close Dependabot's PR as superseded.
+
+Dependabot doesn't see these; check them by hand, and keep the same cooldown:
+
+| What | Where |
+|---|---|
+| Home Assistant for the "tests current" job (`pytest-homeassistant`) | `.github/workflows/ci.yml`, this file, and the example in `.github/ISSUE_TEMPLATE/bug_report.yml` |
+| ruff in the install line above | this file (same version as `requirements_test.txt`) |
+| Node (current LTS) | `node-version` in `.github/workflows/ci.yml` |
+| hassfest (tag of `home-assistant/actions`) | `.github/workflows/ci.yml` and `validate.yml` |
+| HACS action (latest commit on `main`) | `.github/workflows/ci.yml` and `validate.yml` |
+| gitleaks (version and the SHA-256 of its release archive) | `.github/workflows/ci.yml` |
+
+The oldest supported Home Assistant (`hacs.json`, and the "tests minimum" job) only changes on purpose, with
+a new integration version.
+
 ## License
 
 Contributions are accepted under the project's license, GPL-3.0-or-later with the additional terms in
