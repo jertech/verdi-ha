@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
-FROM python:3.15-slim-bookworm
+FROM python:3.15-slim-trixie
 
 # Playwright is pinned; Dependabot proposes updates, and a new app
 # version publishes a new image.
