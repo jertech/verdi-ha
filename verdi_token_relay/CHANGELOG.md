@@ -3,6 +3,11 @@
 The app has its own version number from 1.0.0 on and gets a new one only when the app itself changes.
 Before that it followed the integration's version.
 
+## 1.0.5 - 2026-12-10
+
+- Playwright 1.65.3: security updates of the Node.js and a package it uses internally (same Chromium).
+- Image on Debian 13 (trixie) instead of Debian 12 (bookworm).
+
 ## 1.0.4 - 2026-11-26
 
 - When a login page doesn't load (no internet or DNS, or the site is down), the log now says
